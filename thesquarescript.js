@@ -17,7 +17,7 @@ var timerr = 0
 var clickTheSquareText = document.getElementById("clickText")
 var musicc = document.getElementById("pit")
 
-var divv = document.getElementsByClassName("main")
+var divv = document.getElementById("pov")
 
 //var div = document.getElementsByTagName("div")
 //div.style.left = screen.width / 2
@@ -125,8 +125,8 @@ function time() {
     timer += 0.01
     left = Math.ceil(2.950 - timer)
     left = -10
-    if (left<=0&&divv.id=="pov") {
-        if (divv.classList.contains("square")==true) {
+    if (left<=0&& divv.classList.contains("spin")) {
+        if (divv.classList.contains("square")) {
             clickTheSquareText.innerHTML = "click the square!"
         }
         else {
@@ -144,7 +144,7 @@ function bo() {
     musicc.pause()
     musicc.currentTime = 0;
     ter =0
-    if (divv.id=="hello"&&divv.classList.contains("ball")==false) {
+    if (divv.classList.contains("spin")&&divv.classList.contains("ball")==false) {
     divv.id = "pi"
     }
     setTimeout(ss, 1000)
@@ -155,32 +155,33 @@ function ss() {
     console.log("square stops to spin")
 }
 function change() {
-pressed = !pressed
-if (divv.id=="pov") {
-    //if (pxcc==1){
+    pressed = !pressed
+    if (pressed) {
+        clickTheSquareText.innerHTML = "\n"
+       // divv.id = "hello"
+        divv.classList.add("spin");
+        console.log("square is spining")
+        musicc.play()
+        console.log("music starting")
+    }
+    else {
+        clickTheSquareText.innerHTML = "click the square!"
+        musicc.pause()
+        musicc.currentTime = 0;
+        ter = 0
+        if (divv.id == "hello" && divv.classList.contains("ball") == false) {
+            divv.id = "pi"
+        }
+        setTimeout(ss, 1000)
+        //divv.classList.remove("spin")
+    }
+    if (divv.classList.contains(spin)) {
+        //if (pxcc==1){
         musicc.src = "music/Otherside.mp3"
         musicc.type = "audio/mpeg"
         //pxcc = 0
-    //}
-}
-if (pressed) {
-    clickTheSquareText.innerHTML = "\n"
-    divv.id = "hello"
-    divv.classList.add("spin");
-    console.log("square is spining")
-    musicc.play()
-    console.log("music starting")
-}
-else {
-    clickTheSquareText.innerHTML = "click the square!"
-    musicc.pause()
-    musicc.currentTime = 0;
-    ter =0
-    if (divv.id=="hello"&&divv.classList.contains("ball")==false) {
-    divv.id = "pi"
+        //}
     }
-    setTimeout(ss, 1000)
-}
 }
 function ran(h) {
     pd = 2
