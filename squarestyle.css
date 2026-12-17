@@ -19,30 +19,6 @@ html, body {
     }
 }
 
-p, pre, details {
-    background-color: white;
-    color: red;
-    animation-iteration-count: infinite;
-    animation-name: mnk;
-    animation-duration: 4s;
-    font-family: "Times New Roman", Times, serif;
-    font-weight: bold;
-    font-size: large;
-    text-align: center;
-}
-@media (prefers-color-scheme: dark) {
-    p, pre, details {
-        background-color: #020202;
-        color: red;
-        animation-iteration-count: infinite;
-        animation-name: mnk;
-        animation-duration: 4s;
-        font-family: "Times New Roman", Times, serif;
-        font-weight: bold;
-        font-size: large;
-    }
-}
-
 .daxcr-button-nest.RESET {
     --bg: #bf2806;
     --shadow: #690c00b1;
@@ -380,3 +356,50 @@ div:not(#appDownlaod):not(#clickTextContainer) {
         background-image: url("sprites/creeper_mode.png");
         background-size: 100% 100%;
     }
+    
+details:hover {
+    color: #12a7b7;
+}
+
+#control_panel_0 details:hover > summary {
+    transform:scale(1.05)
+}
+
+#control_panel_0 details:has( + details:hover ) > summary, #control_panel_0 details:hover + details > summary {
+    transform:scale(0.95)
+}
+
+details:has( + details:hover ), details:hover + details {
+    color: #003166;
+}
+
+p, pre, details {
+    background-color: white;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: bold;
+    font-size: large;
+    text-align: center;
+}
+p, pre, details {
+    color: red;
+    /* 
+    animation-iteration-count: infinite;
+    animation-name: mnk;
+    animation-duration: 4s; 
+    */
+}
+
+@media (prefers-color-scheme: dark) {
+    p, pre, details {
+        background-color: #020202;
+        font-family: "Times New Roman", Times, serif;
+        font-weight: bold;
+        font-size: large;
+    }
+    p, pre, details {
+        color: red;
+        /* animation-iteration-count: infinite;
+         animation-name: mnk;
+         animation-duration: 4s; */
+    }
+}

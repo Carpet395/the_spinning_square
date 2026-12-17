@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="sprites/square_icon.jpeg" type="image/png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="sprites/square_icon.jpeg" type="image/png" />
     <title>the spinning square</title>
-    <link rel="stylesheet" type="text/css" href="squarestyle.css">
+    <link rel="stylesheet" type="text/css" href="squarestyle.css" />
     <link rel="stylesheet" href="https://libweb.daxcr.net/CSS/buttons/nest.css" />
 </head>
     <body id="pitxx" class="p">
@@ -16,14 +16,15 @@
         <p id="clickText"></p>
         </div>
         <div id="pov" onclick="change()"></div>
-        <audio id="pit" loop hidden src="music/Otherside.mp3" type="audio/mpeg">
+        <audio id="pit" loop preload src="music/Otherside.mp3" type="audio/mpeg">
         </audio>
         <br></br>
         <br></br>
     <!--<button onclick="bo()" id="b">stop</button>-->
-    <p>----------------------<br /><a id="pods"></a><span class="daxcr-button-nest RESET" onclick="pie()">restart timer</span>
+   <a id="pods"></a><span class="daxcr-button-nest RESET" onclick="pie()">restart timer</span>
     <br />
-    <details id="control_panel_0">
+		<p>----------------------</p>
+	<details id="control_panel_0">
     <summary>control panel:</summary>
     <pre>
         <details id="control_panel_1">
@@ -39,19 +40,21 @@
                     Dog Skin: <input type="radio" name="skin" id="DogSkin" value="pit(dog)-Skin" />
                     Alt Dog Skin: <input type="radio" name="skin" id="DogAltSkin" value="Another Dog-Skin" />
                     Dice Skin: <input type="radio" name="skin" id="DiceSkin" value="Dice-Skin" />
-                    Custom Skin: <input type="radio" name="skin" id="OwnSkin" value="Custom-Skin"></input><input type="file" accept="image/*" id="imageInput">
+                    Custom Skin: <input type="radio" name="skin" id="OwnSkin" value="Custom-Skin"></input><input type="file" accept="image/*" id="imageInput" />
                     </pre>
                 </details>
         <details id="control_panel_1">
             <summary>other:</summary>
             <pre>
-                        here's my dog:<br /><img src="sprites/sad_pit_full.jpg" alt="IMG-20230313-201209">
+                        here's my dog:<br /><img src="sprites/sad_pit_full.jpg" alt="dog photo" />
                         <br />for more photoes:<br />
                         <a href="https://sites.google.com/view/pits-photoes/%D7%91%D7%99%D7%AA">pit's page</a><br />
                    
             </pre>
         </details>
-                        <div id="appDownlaod"><br /><a id="bold">spinning square app:</a><br /><a id="bold" href="https://play.google.com/store/apps/details?id=com.ilayzoneinc.thespinningsquare1&pcampaignid=web_share">the spinning square app</a><br /><a id="bold">hope you enjoyed!</a><br />-----------------------------</p></div>      
+		</pre>
+		</details>
+        <div id="appDownlaod"><br /><a id="bold">spinning square app:</a><br /><a id="bold" href="https://play.google.com/store/apps/details?id=com.ilayzoneinc.thespinningsquare1&pcampaignid=web_share">the spinning square app</a><br /><a id="bold">hope you enjoyed!</a><br />-----------------------------</div>      
 
     <script src="thesquarescript.js"></script>
     <!--<footer>
