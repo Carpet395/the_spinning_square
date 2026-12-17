@@ -378,15 +378,8 @@ p, pre, details {
     font-family: "Times New Roman", Times, serif;
     font-weight: bold;
     font-size: large;
-    text-align: center;
-}
-p, pre, details {
     color: red;
-    /* 
-    animation-iteration-count: infinite;
-    animation-name: mnk;
-    animation-duration: 4s; 
-    */
+    text-align: center;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -395,11 +388,5 @@ p, pre, details {
         font-family: "Times New Roman", Times, serif;
         font-weight: bold;
         font-size: large;
-    }
-    p, pre, details {
         color: red;
-        /* animation-iteration-count: infinite;
-         animation-name: mnk;
-         animation-duration: 4s; */
-    }
 }
