@@ -16,7 +16,9 @@ left = -10
 var timerr = 0
 var clickTheSquareText = document.getElementById("clickText")
 var musicc = document.getElementById("pit")
-var divv = document.getElementById("pov")
+
+var divv = document.getElementsByClassName("main")
+
 //var div = document.getElementsByTagName("div")
 //div.style.left = screen.width / 2
 var timer = 0
