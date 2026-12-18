@@ -1,3 +1,55 @@
+
+const square = document.querySelector(".square-container")
+
+var spinning = false;
+
+function onClickSquare() {
+    spinning = !spinning
+
+    if (spinning) {
+        //if (pxcc==1){
+        musicc.src = "music/Otherside.mp3"
+        musicc.type = "audio/mpeg"
+        //pxcc = 0
+        //}
+    }
+    if (spinning) {
+        clickTheSquareText.innerHTML = "\n"
+        // divv.id = "hello"
+        square.classList.add("spin");
+        console.log("square is spining")
+        musicc.play()
+        console.log("music starting")
+    }
+    else {
+        clickTheSquareText.innerHTML = "click the square!"
+        musicc.pause()
+        musicc.currentTime = 0;
+        ter = 0
+        if (square.classList.contains("spin") && !square.classList.contains("ball")) {
+            divv.id = "pi"
+        }
+        setTimeout(stopSpinning, 1000)
+        //divv.classList.remove("spin")
+    }
+}
+function stopSpinning() {
+    square.classList.remove("spin")
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var t = 0
 var pxcc = 0
 var pressed = false;

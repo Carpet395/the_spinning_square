@@ -27,12 +27,41 @@ html, body {
     --color: #db3416;
 }
 
-
-
-.spin {
+.square-container.spin {
     animation-iteration-count: infinite;
     animation-name: monkeyy;
     animation-duration: 8s;
+}
+
+@keyframes monkeyy {
+    10% {
+        transform: rotate(10000000000000000000000000000000deg);
+        --background-color: red;
+    }
+
+    25% {
+        --background-color: orange;
+    }
+
+    40% {
+        --background-color: blue;
+    }
+
+    55% {
+        --background-color: gold;
+    }
+
+    70% {
+        --background-color: purple;
+    }
+
+    85% {
+        --background-color: green;
+    }
+
+    100% {
+        --background-color: red;
+    }
 }
 
 
@@ -42,31 +71,16 @@ html, body {
     initial-value: red;
 }
 
-.square-container::before {
-    width: 35vh;
-    height: 35vh;
-    margin: 3vh auto 0;
-    --background-color: red;
-    background-color: var(--background-color);
-    transition: transform 1000s ease-out;
-    border: 0 double white;
-    position: relative;
-    background-size: 100% 100%;
-    --filter: drop-shadow(0 0 10vh var(--background-color));
-    --background-image: '';
-    background-image: var(--background-image);
-    background-size: 100% 100%;
-    filter: blur(600px);
-    z-index: -1;
-}
+
 .square-container {
+    display: block;
     width: 35vh;
     height: 35vh;
     margin: 3vh auto 0;
     transition: transform 1000s ease-out;
-    border: 0 double white;
+    border: none;
     position: relative;
-    --background-color: red;
+   /* --background-color: red;*/
     background-color: var(--background-color);
     background-size: 100% 100%;
     /*filter: drop-shadow(0 0 10vh var(--background-color));*/
@@ -75,6 +89,23 @@ html, body {
     background-size: 100% 100%;
     /*filter: blur(150px);*/
 }
+
+    .square-container::before {
+        animation-iteration-count: infinite;
+        animation-name: none;
+        animation-duration: 8s;
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: scale(1.1);
+        background-color: inherit;
+        background-image: inherit;
+        background-size: 100% 100%;
+        filter: blur(15vh);
+        z-index: -1;
+    }
+
+
 
 .main {
     position: relative;
@@ -165,36 +196,7 @@ html, body {
     }
 
 
-    @keyframes monkeyy {
-        10% {
-            transform: rotate(10000000000000000000000000000000deg);
-            --background-color: red;
-        }
 
-        25% {
-            --background-color: orange;
-        }
-
-        40% {
-            --background-color: blue;
-        }
-
-        55% {
-            --background-color: gold;
-        }
-
-        70% {
-            --background-color: purple;
-        }
-
-        85% {
-            --background-color: green;
-        }
-
-        100% {
-            --background-color: red;
-        }
-    }
 
     @keyframes mnn {
         10% {
@@ -314,8 +316,10 @@ html, body {
 
     @keyframes end {
         0% {
-            background-color: red;
             transform: rotate(-720deg)
+        }
+        100% {
+            --background-color: red;
         }
     }
 
@@ -356,7 +360,7 @@ html, body {
     }
 
     .pf {
-        background-color: red;
+        /*background-color: red;*/
         animation-iteration-count: infinite;
         animation-name: mnp;
         animation-duration: 5s;
@@ -385,16 +389,14 @@ html, body {
     .ball {
         border: 0 double white;
         border-radius: 100%;
-        background-color: red;
         animation-iteration-count: 1;
         animation-name: mnj;
         animation-duration: 1s;
     }
-
+    
     .square {
-        border: 1px double white;
+        border: none;
         border-radius: 1px;
-        background-color: red;
         animation-iteration-count: 1;
         animation-name: jnm;
         animation-duration: 1s;
