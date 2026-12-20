@@ -120,21 +120,23 @@ function pie() {
     secs = 0
 }
 imageInput.addEventListener('change', handleImageSelect); 
-        function handleImageSelect(event) {
-const selectedImageFile = event.target.files[0];
+function handleImageSelect(event) {
+    const selectedImageFile = event.target.files[0];
 
-const reader = new FileReader();
-reader.onload = function(event) {
-    imageDataUrl = event.target.result;
-    if (own.checked==true) {
-    divv.style.backgroundImage = `url(${imageDataUrl})`;
+    const reader = new FileReader();
+    reader.onload = function (event) {
+        imageDataUrl = event.target.result;
+        if (own.checked == true) {
+            divv.style.backgroundImage = `url(${imageDataUrl})`;
+        }
     }
-}
     reader.readAsDataURL(selectedImageFile);
 }
 clickTheSquareText.innerHTML =  "click the square!"
 console.log("variable's loaded")
 setInterval(time, 10)
+
+
 function time() {
     if (UseCircle.checked==true) {
         divv.classList.add("ball");
@@ -161,7 +163,8 @@ function time() {
         divv.style.setProperty("--background-image", ``);
     }
     
-    if (divv.id=="hello") {
+    if (spinning) {
+        //TODO: redo the timer method
         secs += 0.01
         timespent.innerHTML = "the square has spinned for: " + Math.floor(secs/60) + " minutes, " + Math.floor(secs)%60 + "'s"
     }
