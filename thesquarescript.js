@@ -2,39 +2,45 @@
 const square = document.querySelector(".square-container")
 
 var spinning = false;
+var TimeID;
+
 
 function onClickSquare() {
-    spinning = !spinning
 
-    if (spinning) {
-        //if (pxcc==1){
+    if (!spinning) {
+        spinning = true;
+        //clickTheSquareText.innerHTML = "\n"
+        // divv.id = "hello"
         musicc.src = "music/Otherside.mp3"
         musicc.type = "audio/mpeg"
-        //pxcc = 0
-        //}
-    }
-    if (spinning) {
-        clickTheSquareText.innerHTML = "\n"
-        // divv.id = "hello"
-        square.classList.add("spin");
+        square.classList.add("spin")
         console.log("square is spining")
         musicc.play()
         console.log("music starting")
     }
     else {
-        clickTheSquareText.innerHTML = "click the square!"
+        //clickTheSquareText.innerHTML = "click the square!"
         musicc.pause()
         musicc.currentTime = 0;
         ter = 0
-        if (square.classList.contains("spin") && !square.classList.contains("ball")) {
-            divv.id = "pi"
+        if (square.classList.contains("spin")) {
+            square.classList.replace("spin", "spun")
+            if (TimeID != null && TimeID != NaN)
+                clearTimeout(TimeID)
+            TimeID = setTimeout(stopSpinning, 1000)
         }
-        setTimeout(stopSpinning, 1000)
-        //divv.classList.remove("spin")
+        else if (square.classList.contains("spun")) {
+            stopSpinning()
+            if (TimeID != null && TimeID != NaN)
+                clearTimeout(TimeID)
+            onClickSquare()
+            spinning = true
+        }
     }
 }
 function stopSpinning() {
-    square.classList.remove("spin")
+    square.classList.remove("spun")
+    spinning = false;
 }
 
 
@@ -177,7 +183,7 @@ function time() {
     timer += 0.01
     left = Math.ceil(2.950 - timer)
     left = -10
-    if (left<=0&& divv.classList.contains("spin")) {
+    if (left<=0 && !spinning) {
         if (divv.classList.contains("square")) {
             clickTheSquareText.innerHTML = "click the square!"
         }
@@ -185,10 +191,10 @@ function time() {
             clickTheSquareText.innerHTML = "click the circle!"
         }
     }
-    else if (divv.id =="pov") {
+    else if (!spinning) {
         clickTheSquareText.innerHTML = "click the square!"
     }
-    else {
+    else if (spinning) {
         clickTheSquareText.innerHTML = "\n"
     }
 }

@@ -7,7 +7,7 @@
 }
 
 html, body {
-    overflow-x: visible;
+    overflow-x: clip;
 }
 
 
@@ -32,6 +32,13 @@ html, body {
     animation-name: monkeyy;
     animation-duration: 8s;
 }
+
+.square-container.spun {
+    animation-iteration-count: 1;
+    animation-name: end;
+    animation-duration: 1s;
+}
+
 
 @keyframes monkeyy {
     10% {
@@ -182,8 +189,10 @@ html, body {
 
 #clickTextContainer {
     height: 5vh;
-    width: 100vw;
+    width: 100%;
     margin: 0;
+    align-content:center;
+    text-align:center;
 }
 
 #clickText {
@@ -316,17 +325,12 @@ html, body {
 
     @keyframes end {
         0% {
-            transform: rotate(-720deg)
+            transform: rotate(-720deg);
+            --background-color: var(--background-color);
         }
         100% {
             --background-color: red;
         }
-    }
-
-    #pi {
-        animation-iteration-count: 1;
-        animation-name: end;
-        animation-duration: 1s;
     }
 
 
@@ -463,7 +467,6 @@ details:has( + details:hover ), details:hover + details {
 }
 
 p, pre, details {
-    background-color: white;
     font-family: "Times New Roman", Times, serif;
     font-weight: bold;
     font-size: large;
@@ -473,7 +476,6 @@ p, pre, details {
 
 @media (prefers-color-scheme: dark) {
     p, pre, details {
-        background-color: #020202;
         font-family: "Times New Roman", Times, serif;
         font-weight: bold;
         font-size: large;
